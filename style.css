@@ -1,0 +1,274 @@
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.2);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+    
+    --theme-todo: #8cd694; /* Pastel green text */
+    --theme-todo-bg: #8cd694;
+    --theme-costco: #e6b36e; /* Pastel orange text */
+    --theme-costco-bg: #e6b36e;
+    --theme-indian: #db8a8a; /* Pastel red/pink text */
+    --theme-indian-bg: #db8a8a;
+    
+    --text-main: #333;
+    --text-light: #666;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--text-main);
+    background: url('https://images.unsplash.com/photo-1506260408121-e353d10b87c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+#root {
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Master Header */
+.main-header-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.main-header {
+    background: #f8e5e8;
+    border: 3px solid #d4a5cc;
+    border-radius: 12px;
+    padding: 10px 60px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.main-header h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.5rem;
+    color: #c48bbb;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Columns Layout */
+.columns-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+@media (max-width: 900px) {
+    .columns-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Column Header Styles */
+.column-title-box {
+    background: white;
+    border: 3px solid #888;
+    border-radius: 12px;
+    padding: 15px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.column-title-box h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.theme-todo h2 { color: var(--theme-todo); }
+.theme-costco h2 { color: var(--theme-costco); }
+.theme-indian h2 { color: var(--theme-indian); }
+
+/* Glassy List Container */
+.glass-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--glass-shadow);
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Input Area */
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.glass-input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.glass-input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+.glass-input:focus {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(255, 255, 255, 0.9);
+}
+
+.add-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 0 20px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Nunito', sans-serif;
+}
+
+.add-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.add-btn:active {
+    transform: translateY(1px);
+}
+
+/* Specific Theme Backgrounds for Buttons */
+.theme-todo .add-btn { background: var(--theme-todo-bg); }
+.theme-costco .add-btn { background: var(--theme-costco-bg); }
+.theme-indian .add-btn { background: var(--theme-indian-bg); }
+
+/* List Items */
+.items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    max-height: 400px;
+    padding-right: 5px;
+}
+
+/* Custom Scrollbar */
+.items-list::-webkit-scrollbar {
+    width: 6px;
+}
+.items-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+.items-list::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.5);
+    border-radius: 10px;
+}
+
+.todo-item {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.2s ease;
+}
+
+.todo-item:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: translateX(2px);
+}
+
+.todo-item.completed {
+    opacity: 0.7;
+}
+
+.todo-item.completed .item-text {
+    text-decoration: line-through;
+    color: var(--text-light);
+}
+
+.checkbox-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid white;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.checkbox-custom.checked {
+    background: white;
+}
+
+.item-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item-text {
+    font-weight: 600;
+    font-size: 1.05rem;
+    word-break: break-word;
+}
+
+.item-date {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    color: #e6b36e; /* Using a unified yellowish tone for dates as seen in mockup */
+    font-weight: 700;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.2s ease;
+    padding: 5px;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Icons via Lucide */
+.lucide {
+    width: 16px;
+    height: 16px;
+}
+.lucide-lg {
+    width: 20px;
+    height: 20px;
+}

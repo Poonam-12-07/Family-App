@@ -5,6 +5,9 @@ let pool;
 async function init() {
     pool = new Pool({
         connectionString: process.env.DATABASE_URL,
+        ssl: {
+            rejectUnauthorized: false
+        }
     });
 
     return new Promise((acc, rej) => {

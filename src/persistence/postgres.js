@@ -1,14 +1,14 @@
 const { Pool } = require('pg');
 
-let pool;
+// This line tells the app: "Use the Render Postgres URL, or fallback to local if I'm testing"
+const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false // This is REQUIRED for Render Postgres
+    }
+});
 
 async function init() {
-    pool = new Pool({
-        connectionString: process.env.DATABASE_URL,
-        ssl: {
-            rejectUnauthorized: false
-        }
-    });
 
     return new Promise((acc, rej) => {
         pool.query(
